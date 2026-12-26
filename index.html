@@ -27,6 +27,10 @@ button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(
 <article class="card"><h2>📝 Video description builder</h2><p>Build a clean description template you can edit.</p><label for="vid">Video topic</label><input id="vid" placeholder="What is your video about?"><label for="channel">Channel name (optional)</label><input id="channel" placeholder="Your channel name"><button onclick="description()">Create description</button><div id="descOut" class="result"></div></article>
 <article class="card"><h2>#️⃣ Hashtag helper</h2><p>Get relevant starting hashtag ideas from a topic.</p><label for="hashTopic">Topic or game</label><input id="hashTopic" placeholder="e.g. Minecraft building"><button onclick="hashtags()">Generate hashtags</button><div id="hashOut" class="result"></div></article>
 <article class="card"><h2>👤 Instagram bio ideas</h2><p>Create a short bio draft for your profile.</p><label for="bioType">Your creator type</label><input id="bioType" placeholder="e.g. gamer, editor, artist"><label for="bioName">Name or username (optional)</label><input id="bioName" placeholder="@yourname"><button onclick="bio()">Make bio ideas</button><div id="bioOut" class="result"></div></article>
+
+<article class="card"><h2>⚡ Video hook generator</h2><p>Create opening lines that give viewers a reason to keep watching.</p><label for="hookTopic">Video topic</label><input id="hookTopic" placeholder="e.g. Minecraft hidden base"><label for="hookStyle">Hook style</label><select id="hookStyle"><option>Curiosity</option><option>Surprise</option><option>Challenge</option><option>Hindi gaming</option></select><button onclick="hooks()">Generate hooks</button><div id="hookOut" class="result"></div></article>
+<article class="card"><h2>📱 Shorts script planner</h2><p>Make a simple short-video structure you can customize.</p><label for="shortTopic">Shorts topic</label><input id="shortTopic" placeholder="e.g. 3 Minecraft building tricks"><label for="shortLength">Video length</label><select id="shortLength"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select><button onclick="shortScript()">Build script</button><div id="shortOut" class="result"></div></article>
+<article class="card"><h2>🖼️ Thumbnail idea maker</h2><p>Get a visual concept and short text ideas for your next thumbnail.</p><label for="thumbTopic">Video topic</label><input id="thumbTopic" placeholder="e.g. I survived 100 days in Minecraft"><label for="thumbMood">Thumbnail mood</label><select id="thumbMood"><option>Epic</option><option>Mystery</option><option>Funny</option><option>Clean and simple</option></select><button onclick="thumbnailIdeas()">Generate thumbnail ideas</button><div id="thumbOut" class="result"></div></article>
 <article class="card wide"><h2>🎮 Gaming name generator</h2><p>Mix words into original gamer-tag ideas. Check availability before using one.</p><label for="word">A word you like (optional)</label><input id="word" placeholder="e.g. Shadow, NRK, Blaze"><div class="grid2"><div><label for="vibe">Vibe</label><select id="vibe"><option>Dark</option><option>Neon</option><option>Legend</option><option>Funny</option></select></div><div><label for="count">Number of names</label><select id="count"><option>8</option><option>12</option><option>16</option></select></div></div><button onclick="names()">Generate gamer names</button><div id="nameOut" class="result"></div></article>
 </section>
 <section id="about" class="card" style="margin-top:20px"><h2>About CreatorSpark</h2><p style="margin:8px 0 0">CreatorSpark is a lightweight collection of free creator tools. Suggestions are templates, not guaranteed viral results. Always edit them to match your actual content and follow each platform's rules.</p></section>
@@ -46,6 +50,36 @@ function description(){let t=clean($('vid').value),c=clean($('channel').value)||
 function hashtags(){let t=clean($('hashTopic').value);if(!t)return alert('Enter a topic first.');let words=t.toLowerCase().split(/\\s+/).filter(Boolean).map(w=>w.replace(/[^a-z0-9]/g,''));let base=words.join('');let tags=[base,'youtube','shorts','creator','gaming','gameplay','contentcreator','newvideo',...words];show('hashOut',[...new Set(tags.filter(Boolean))].slice(0,12).map(x=>'#'+x).join(' '));}
 function bio(){let t=clean($('bioType').value),n=clean($('bioName').value)||'Creator';if(!t)return alert('Enter your creator type first.');show('bioOut',[`${n} ✨\\n${t} | Creating & learning\\nNew posts coming soon 🚀`,`🎬 ${t} creator\\nSharing my journey one post at a time\\n👇 Follow along`,`Welcome to my corner of the internet 🌍\\n${t} • Creativity • Good vibes`].join('\\n\\n'));}
 function names(){let w=clean($('word').value)||'Nova',v=$('vibe').value,n=+$('count').value;let pre={Dark:['Void','Night','Phantom','Rogue','Shadow'],Neon:['Neon','Cyber','Pixel','Hyper','Glitch'],Legend:['Apex','Mythic','Titan','Prime','Royal'],Funny:['Waffle','Potato','Bouncy','Oops','Noodle']}[v],post=['X','YT','OP','Storm','Vibe','Craft','Rider','Nova','Pulse','Zone'];let out=[];for(let i=0;i<n;i++){let p=pre[i%pre.length],q=post[(i*3+2)%post.length];out.push(i%2===0?p+w+q:w+p+q)}show('nameOut',[...new Set(out)].join('\\n'));}
+
+function hooks(){
+ let t=clean($('hookTopic').value); if(!t)return alert('Enter a video topic first.');
+ let x=$('hookStyle').value;
+ let a={
+ 'Curiosity':[`“There’s one thing about ${t} that most people miss…”`,`“I tested ${t} so you can see what really happens.”`,`“Wait until you see the last part of ${t}.”`],
+ 'Surprise':[`“I did not expect this to happen with ${t}!”`,`“This completely changed how I look at ${t}.”`,`“The result of ${t} surprised me…”`],
+ 'Challenge':[`“Can I pull off ${t} on my first try?”`,`“I gave myself one challenge: ${t}.”`,`“If I fail at ${t}, I have to try again!”`],
+ 'Hindi gaming':[`“Bhai, ${t} mein aaj kuch alag hone wala hai!”`,`“Aaj ${t} ka sabse crazy moment dekhna!”`,`“Kya main ${t} kar paunga? End tak dekho!”`]
+ }[x]; show('hookOut',a.map((v,i)=>(i+1)+'. '+v).join('\n'));
+}
+function shortScript(){
+ let t=clean($('shortTopic').value); if(!t)return alert('Enter a Shorts topic first.');
+ let n=+$('shortLength').value, a;
+ if(n===15)a=[`0–3s | HOOK: Start with a surprising line about ${t}.`,`3–11s | VALUE: Show the main tip, action or moment.`,`11–15s | END: Give the payoff and ask one simple question.`];
+ else if(n===30)a=[`0–3s | HOOK: “Here’s something useful about ${t}…”`,`3–10s | SETUP: Explain the situation in one quick sentence.`,`10–23s | MAIN: Show 2–3 steps, tips or key moments.`,`23–27s | PAYOFF: Reveal the result or best moment.`,`27–30s | CTA: Ask viewers to comment their opinion.`];
+ else if(n===45)a=[`0–4s | HOOK: Open with the most interesting part of ${t}.`,`4–12s | CONTEXT: Explain what viewers will learn or see.`,`12–32s | MAIN: Show the process in 3 short beats.`,`32–40s | PAYOFF: Share the result and one useful takeaway.`,`40–45s | CTA: Ask a relevant comment question.`];
+ else a=[`0–5s | HOOK: Lead with a strong result or question about ${t}.`,`5–15s | SETUP: Explain the challenge or idea quickly.`,`15–42s | MAIN: Cover 3 clear points with visual changes.`,`42–53s | PAYOFF: Show the final result and recap the key point.`,`53–60s | CTA: Invite viewers to comment or follow for the next part.`];
+ show('shortOut',`SHORTS PLAN: ${t}\nTarget length: ${n} seconds\n\n${a.join('\n\n')}\n\nTip: Keep cuts moving, use readable captions, and make sure the visuals match what you say.`);
+}
+function thumbnailIdeas(){
+ let t=clean($('thumbTopic').value); if(!t)return alert('Enter a video topic first.');
+ let mood=$('thumbMood').value, ideas={
+ 'Epic':[`Main visual: your character/object large in the foreground; dramatic game scene behind it.`,`Composition: one clear focal point, strong light contrast, and a bold arrow only if it adds meaning.`,`Text ideas: “INSANE!” • “I DID IT!” • “NO WAY!”`],
+ 'Mystery':[`Main visual: show a hidden area or mysterious object with part of it concealed.`,`Composition: dark background, one bright highlighted detail, and space for a short headline.`,`Text ideas: “WHAT IS THIS?” • “SECRET FOUND” • “HIDDEN!”`],
+ 'Funny':[`Main visual: capture the funniest reaction or unexpected in-game moment.`,`Composition: expressive character on one side and the funny event on the other.`,`Text ideas: “BIG FAIL 😂” • “WHAT HAPPENED?” • “BRUH…”`],
+ 'Clean and simple':[`Main visual: one recognizable subject related directly to the video.`,`Composition: uncluttered background, large subject, and high-contrast readable text.`,`Text ideas: use 2–4 words that describe the real video payoff.`]
+ }[mood]; show('thumbOut',`VIDEO: ${t}\nSTYLE: ${mood}\n\n${ideas.join('\n\n')}\n\nDesign reminder: keep text short and do not promise something the video does not show.`);
+}
+
 document.querySelectorAll('.result').forEach(el=>{let wrap=document.createElement('div');wrap.className='result-actions';let b=document.createElement('button');b.className='secondary';b.textContent='Copy result';b.onclick=()=>navigator.clipboard?.writeText(el.textContent).then(()=>b.textContent='Copied!').catch(()=>alert('Select and copy the result manually.'));el.after(wrap);wrap.appendChild(b);});
 $('year').textContent=new Date().getFullYear();
 </script>
