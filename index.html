@@ -1,86 +1,437 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free creator tools for YouTube and Instagram: titles, descriptions, hashtags, bios and gaming names.">
 <meta name="theme-color" content="#090b16">
-<title>CreatorSpark — Free Creator Tools</title>
+<meta name="description" content="Free gaming creator tools and Motion Studio.">
+<title>CreatorSpark V2</title>
 <style>
-:root{--bg:#090b16;--panel:#111629;--panel2:#171e35;--text:#f4f6ff;--muted:#aab2ca;--line:#29314d;--a:#7c5cff;--b:#19d3c5;--gold:#ffd166}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#28215c 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{max-width:1100px;margin:auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}.logo{font-weight:900;font-size:1.3rem;letter-spacing:-.7px}.logo span{color:var(--b)}nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.92rem}
-main{max-width:1100px;margin:auto;padding:32px 20px 70px}.hero{text-align:center;padding:52px 12px 35px}.tag{display:inline-block;border:1px solid #3a4261;border-radius:99px;padding:6px 12px;color:var(--b);font-size:.82rem;background:#11172a}.hero h1{font-size:clamp(2.2rem,6vw,4.3rem);line-height:1.04;letter-spacing:-2px;margin:20px 0 14px}.grad{background:linear-gradient(90deg,#a58cff,#42e3d5);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;margin:auto;color:var(--muted);font-size:1.05rem}.notice{margin:25px auto 0;max-width:750px;color:#e7d8a4;background:#292313;border:1px solid #594b27;border-radius:12px;padding:12px 15px;font-size:.88rem}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:25px}.card{background:linear-gradient(145deg,var(--panel),#0f1425);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #0002}.card h2{font-size:1.15rem;margin:0 0 5px}.card p{margin:0 0 17px;color:var(--muted);font-size:.9rem}.wide{grid-column:1/-1}
-label{display:block;color:#dce2f5;font-size:.88rem;margin:12px 0 6px}input,textarea,select{width:100%;background:#090e1c;color:var(--text);border:1px solid #343d5c;border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--b)}textarea{min-height:100px;resize:vertical}
-button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,var(--a),#5d7cff);color:white;font-weight:750;font:inherit;cursor:pointer;margin-top:12px}button.secondary{background:#242d49;border:1px solid #3a4568}button:active{transform:scale(.98)}.result{display:none;margin-top:14px;padding:14px;border:1px solid #34405e;background:#0a1020;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere}.result.show{display:block}.result-actions{display:flex;gap:8px;flex-wrap:wrap}.small{color:var(--muted);font-size:.82rem}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:.85rem}.adslot{border:1px dashed #48516c;border-radius:12px;text-align:center;color:#818ba8;padding:18px;margin:24px 0;font-size:.82rem}
-@media(max-width:700px){.tools{grid-template-columns:1fr}.wide{grid-column:auto}nav{display:none}main{padding-top:10px}.hero{padding-top:35px}.grid2{grid-template-columns:1fr}}
+:root{--bg:#090b16;--panel:#111629;--text:#f4f6ff;--muted:#aab2ca;--line:#29314d;--a:#7c5cff;--b:#19d3c5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#28215c,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-weight:900;font-size:1.4rem}.logo span{color:var(--b)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem}
+main{max-width:1100px;margin:auto;padding:25px 20px 70px}
+.hero{text-align:center;padding:45px 10px 35px}
+.tag{display:inline-block;border:1px solid #3a4261;border-radius:99px;padding:6px 12px;color:var(--b);font-size:.82rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4.3rem);line-height:1.05;letter-spacing:-2px;margin:20px 0 14px}
+.grad{background:linear-gradient(90deg,#a58cff,#42e3d5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:auto;color:var(--muted)}
+.notice{margin:22px auto 0;max-width:750px;color:#e7d8a4;background:#292313;border:1px solid #594b27;border-radius:12px;padding:12px}
+.adslot{border:1px dashed #48516c;border-radius:12px;text-align:center;color:#818ba8;padding:18px;margin:24px 0;font-size:.82rem}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:25px}
+.card{background:linear-gradient(145deg,var(--panel),#0f1425);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #0002}
+.card h2{font-size:1.15rem;margin:0 0 5px}
+.card p{margin:0 0 15px;color:var(--muted);font-size:.9rem}
+.wide{grid-column:1/-1}
+label{display:block;color:#dce2f5;font-size:.88rem;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#090e1c;color:var(--text);border:1px solid #343d5c;border-radius:10px;padding:12px;font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--b)}
+button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,var(--a),#5d7cff);color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+button.secondary{background:#242d49;border:1px solid #3a4568}
+.result{display:none;margin-top:14px;padding:14px;border:1px solid #34405e;background:#0a1020;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.result.show{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{color:var(--muted);font-size:.82rem}
+.footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+
+/* MOTION STUDIO */
+.studio{margin-top:25px}
+.studio-screen{background:#080d1b;border:1px solid #303a5c;border-radius:16px;padding:14px}
+.studio-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.preset-row button{margin:0;font-size:.82rem}
+.preview{background:#050711;border:1px solid #303a5c;border-radius:13px;overflow:hidden}
+#motionCanvas{width:100%;display:block;aspect-ratio:16/9}
+.controls{background:#111629;border:1px solid #29314d;border-radius:13px;padding:15px}
+.controls h3{margin:0 0 8px}
+.controls input[type=color]{height:42px;padding:4px}
+.controls input[type=range],.timeline input{padding:0;accent-color:#19d3c5}
+.timeline{margin-top:14px;background:#111629;border:1px solid #29314d;border-radius:12px;padding:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:85px;font-size:.85rem}
+@media(max-width:750px){.tools{grid-template-columns:1fr}.wide{grid-column:auto}.studio-layout{grid-template-columns:1fr}}
+@media(max-width:500px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding-top:30px}.grid2{grid-template-columns:1fr}.studio-screen{padding:9px}}
 </style>
 </head>
 <body>
-<header><div class="logo">✦ Creator<span>Spark</span></div><nav><a href="#tools">Free tools</a><a href="#about">About</a></nav></header>
-<main>
-<section class="hero"><span class="tag">✦ FREE TOOLS FOR CREATORS</span><h1>Make content.<br><span class="grad">Grow your channel.</span></h1><p>Quick, practical tools for YouTube and Instagram creators. Create better titles, descriptions, hashtags, bios and gaming names in seconds.</p><div class="notice">Free starter version • No sign-up • Your inputs stay in this browser</div></section>
-<div class="adslot">Advertisement space — connect an approved ad network only after your site is eligible.</div>
-<section id="tools" class="tools">
-<article class="card"><h2>🎯 YouTube title ideas</h2><p>Get clickable title formats for your next upload.</p><label for="topic">Video topic</label><input id="topic" placeholder="e.g. Minecraft survival episode 1"><label for="tone">Style</label><select id="tone"><option>Curiosity</option><option>Challenge</option><option>Beginner friendly</option><option>Funny</option><option>Hindi gaming</option></select><button onclick="titles()">Generate titles</button><div id="titleOut" class="result"></div></article>
-<article class="card"><h2>📝 Video description builder</h2><p>Build a clean description template you can edit.</p><label for="vid">Video topic</label><input id="vid" placeholder="What is your video about?"><label for="channel">Channel name (optional)</label><input id="channel" placeholder="Your channel name"><button onclick="description()">Create description</button><div id="descOut" class="result"></div></article>
-<article class="card"><h2>#️⃣ Hashtag helper</h2><p>Get relevant starting hashtag ideas from a topic.</p><label for="hashTopic">Topic or game</label><input id="hashTopic" placeholder="e.g. Minecraft building"><button onclick="hashtags()">Generate hashtags</button><div id="hashOut" class="result"></div></article>
-<article class="card"><h2>👤 Instagram bio ideas</h2><p>Create a short bio draft for your profile.</p><label for="bioType">Your creator type</label><input id="bioType" placeholder="e.g. gamer, editor, artist"><label for="bioName">Name or username (optional)</label><input id="bioName" placeholder="@yourname"><button onclick="bio()">Make bio ideas</button><div id="bioOut" class="result"></div></article>
 
-<article class="card"><h2>⚡ Video hook generator</h2><p>Create opening lines that give viewers a reason to keep watching.</p><label for="hookTopic">Video topic</label><input id="hookTopic" placeholder="e.g. Minecraft hidden base"><label for="hookStyle">Hook style</label><select id="hookStyle"><option>Curiosity</option><option>Surprise</option><option>Challenge</option><option>Hindi gaming</option></select><button onclick="hooks()">Generate hooks</button><div id="hookOut" class="result"></div></article>
-<article class="card"><h2>📱 Shorts script planner</h2><p>Make a simple short-video structure you can customize.</p><label for="shortTopic">Shorts topic</label><input id="shortTopic" placeholder="e.g. 3 Minecraft building tricks"><label for="shortLength">Video length</label><select id="shortLength"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select><button onclick="shortScript()">Build script</button><div id="shortOut" class="result"></div></article>
-<article class="card"><h2>🖼️ Thumbnail idea maker</h2><p>Get a visual concept and short text ideas for your next thumbnail.</p><label for="thumbTopic">Video topic</label><input id="thumbTopic" placeholder="e.g. I survived 100 days in Minecraft"><label for="thumbMood">Thumbnail mood</label><select id="thumbMood"><option>Epic</option><option>Mystery</option><option>Funny</option><option>Clean and simple</option></select><button onclick="thumbnailIdeas()">Generate thumbnail ideas</button><div id="thumbOut" class="result"></div></article>
-<article class="card wide"><h2>🎮 Gaming name generator</h2><p>Mix words into original gamer-tag ideas. Check availability before using one.</p><label for="word">A word you like (optional)</label><input id="word" placeholder="e.g. Shadow, NRK, Blaze"><div class="grid2"><div><label for="vibe">Vibe</label><select id="vibe"><option>Dark</option><option>Neon</option><option>Legend</option><option>Funny</option></select></div><div><label for="count">Number of names</label><select id="count"><option>8</option><option>12</option><option>16</option></select></div></div><button onclick="names()">Generate gamer names</button><div id="nameOut" class="result"></div></article>
+<header>
+<div class="logo">✦ Creator<span>Spark</span></div>
+<nav>
+<a href="#tools">Free Tools</a>
+<a href="#motionStudio">Motion Studio</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<span class="tag">✦ CREATORSPARK V2</span>
+<h1>Make content.<br><span class="grad">Grow your channel.</span></h1>
+<p>Free creator tools and gaming motion graphics. Create better titles, descriptions, thumbnails and animated gaming intros.</p>
+<div class="notice">Free starter version • No sign-up • Works in your browser</div>
 </section>
-<section id="about" class="card" style="margin-top:20px"><h2>About CreatorSpark</h2><p style="margin:8px 0 0">CreatorSpark is a lightweight collection of free creator tools. Suggestions are templates, not guaranteed viral results. Always edit them to match your actual content and follow each platform's rules.</p></section>
+
+<div class="adslot">Advertisement space — connect an approved ad network only after your site is eligible.</div>
+
+<section id="tools" class="tools">
+
+<article class="card">
+<h2>🎯 YouTube Title Ideas</h2><p>Get title ideas for your next upload.</p>
+<label>Video topic</label><input id="topic" placeholder="Minecraft survival episode 1">
+<label>Style</label><select id="tone"><option>Curiosity</option><option>Challenge</option><option>Beginner friendly</option><option>Funny</option><option>Hindi gaming</option></select>
+<button onclick="titles()">Generate Titles</button><div id="titleOut" class="result"></div>
+</article>
+
+<article class="card">
+<h2>📝 Description Builder</h2><p>Create a video description template.</p>
+<label>Video topic</label><input id="vid" placeholder="Your video topic">
+<label>Channel name</label><input id="channel" placeholder="Channel name">
+<button onclick="description()">Create Description</button><div id="descOut" class="result"></div>
+</article>
+
+<article class="card">
+<h2>#️⃣ Hashtag Helper</h2><p>Generate topic-related hashtags.</p>
+<label>Topic or game</label><input id="hashTopic" placeholder="Minecraft building">
+<button onclick="hashtags()">Generate Hashtags</button><div id="hashOut" class="result"></div>
+</article>
+
+<article class="card">
+<h2>👤 Instagram Bio Ideas</h2><p>Create a short profile bio.</p>
+<label>Creator type</label><input id="bioType" placeholder="Gamer, editor, artist">
+<label>Name or username</label><input id="bioName" placeholder="@yourname">
+<button onclick="bio()">Make Bio Ideas</button><div id="bioOut" class="result"></div>
+</article>
+
+<article class="card">
+<h2>⚡ Video Hook Generator</h2><p>Create interesting opening lines.</p>
+<label>Video topic</label><input id="hookTopic" placeholder="Minecraft hidden base">
+<label>Hook style</label><select id="hookStyle"><option>Curiosity</option><option>Surprise</option><option>Challenge</option><option>Hindi gaming</option></select>
+<button onclick="hooks()">Generate Hooks</button><div id="hookOut" class="result"></div>
+</article>
+
+<article class="card">
+<h2>📱 Shorts Script Planner</h2><p>Build a short-video structure.</p>
+<label>Shorts topic</label><input id="shortTopic" placeholder="3 Minecraft building tricks">
+<label>Video length</label><select id="shortLength"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select>
+<button onclick="shortScript()">Build Script</button><div id="shortOut" class="result"></div>
+</article>
+
+<article class="card">
+<h2>🖼️ Thumbnail Idea Maker</h2><p>Get a visual concept for your thumbnail.</p>
+<label>Video topic</label><input id="thumbTopic" placeholder="I survived 100 days in Minecraft">
+<label>Thumbnail mood</label><select id="thumbMood"><option>Epic</option><option>Mystery</option><option>Funny</option><option>Clean and simple</option></select>
+<button onclick="thumbnailIdeas()">Generate Ideas</button><div id="thumbOut" class="result"></div>
+</article>
+
+<article class="card wide">
+<h2>🎮 Gaming Name Generator</h2><p>Generate original gamer tags.</p>
+<label>A word you like</label><input id="word" placeholder="Shadow, NRK, Blaze">
+<div class="grid2">
+<div><label>Vibe</label><select id="vibe"><option>Dark</option><option>Neon</option><option>Legend</option><option>Funny</option></select></div>
+<div><label>Number of names</label><select id="count"><option>8</option><option>12</option><option>16</option></select></div>
+</div>
+<button onclick="names()">Generate Names</button><div id="nameOut" class="result"></div>
+</article>
+</section>
+
+<!-- MOTION STUDIO -->
+<section id="motionStudio" class="card studio">
+<h2>🎬 CreatorSpark Motion Studio</h2>
+<p>Create animated gaming intros and motion graphics in your browser.</p>
+
+<div class="studio-screen">
+<div class="preset-row">
+<button onclick="setPreset('neon')">Neon Intro</button>
+<button onclick="setPreset('glitch')">Glitch</button>
+<button onclick="setPreset('orbit')">Energy Orbit</button>
+<button onclick="setPreset('particles')">Particle Storm</button>
+<button onclick="setPreset('minecraft')">Minecraft Style</button>
+</div>
+
+<div class="studio-layout">
+<div>
+<div class="preview"><canvas id="motionCanvas" width="960" height="540"></canvas></div>
+<div class="timeline">
+<label>Timeline — 10 seconds</label>
+<input id="motionTime" type="range" min="0" max="10" step=".1" value="0">
+<div class="actions">
+<button onclick="toggleMotion()" id="playBtn">▶ Play</button>
+<button class="secondary" onclick="resetMotion()">↺ Reset</button>
+<button class="secondary" onclick="saveFrame()">📸 PNG</button>
+<button class="secondary" onclick="exportMotion()">🎥 Export Video</button>
+</div>
+<p class="small" id="exportStatus">Ready to create.</p>
+</div>
+</div>
+
+<div class="controls">
+<h3>⚙️ Editor Controls</h3>
+<label>Main text</label><input id="motionText" value="YOUR GAMING NAME">
+<label>Subtitle</label><input id="motionSub" value="GAMING INTRO">
+<label>Text colour</label><input id="motionColor" type="color" value="#19d3c5">
+<label>Background colour</label><input id="motionBg" type="color" value="#090b16">
+<label>Text size</label><input id="motionSize" type="range" min="35" max="110" value="75">
+<label>Animation speed</label><input id="motionSpeed" type="range" min=".3" max="3" step=".1" value="1">
+<label>Particles</label><input id="motionParticles" type="range" min="0" max="150" value="65">
+<p class="small">Change settings and watch your preview update.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="card" style="margin-top:20px">
+<h2>About CreatorSpark</h2>
+<p>CreatorSpark is a lightweight collection of free creator tools and gaming motion graphics. Suggestions are templates, not guaranteed viral results. Edit them to match your content.</p>
+</section>
+
 </main>
-<footer class="footer">© <span id="year"></span> CreatorSpark • Built for creators. <br>Privacy: this starter site does not send your entered text to a server.</footer>
+
+<footer class="footer">
+© <span id="year"></span> CreatorSpark • Built for creators.<br>
+Privacy: This starter site does not send your entered text to a server.
+</footer>
+
 <script>
 const $=id=>document.getElementById(id);
-function show(id,text){const el=$(id);el.textContent=text;el.classList.add('show');}
-function clean(s){return s.trim().replace(/[<>]/g,'').slice(0,100);}
-function titles(){let t=clean($('topic').value);if(!t)return alert('Enter a video topic first.');let x=$('tone').value;let a={
-'Curiosity':[`I Tried ${t}… Here’s What Happened`,`Nobody Told Me This About ${t}`,`Can This Really Work? ${t}`],
+
+function clean(s){return s.trim().replace(/[<>]/g,'').slice(0,100)}
+function show(id,text){const el=$(id);el.textContent=text;el.classList.add('show')}
+function need(id,message){const v=clean($(id).value);if(!v){alert(message);return null}return v}
+
+function titles(){
+let t=need('topic','Enter a video topic first.');if(!t)return;
+let sets={
+'Curiosity':[`I Tried ${t}… Here's What Happened`,`Nobody Told Me This About ${t}`,`Can This Really Work? ${t}`],
 'Challenge':[`I Challenged Myself to ${t}`,`${t} — The Ultimate Challenge`,`Can I Complete ${t}?`],
-'Beginner friendly':[`A Beginner’s Guide to ${t}`,`${t} Made Simple: Start Here`,`5 Things to Know Before ${t}`],
+'Beginner friendly':[`A Beginner's Guide to ${t}`,`${t} Made Simple: Start Here`,`5 Things to Know Before ${t}`],
 'Funny':[`This Went Wrong 😂 | ${t}`,`My Funniest ${t} Moment`,`I Was NOT Ready for ${t}`],
-'Hindi gaming':[`${t} 😱 | Hindi Gameplay`,`Aaj ${t} Mein Kya Hua?`,`Ye ${t} Expected Nahi Tha!`]}[x];show('titleOut',a.map((v,i)=>(i+1)+'. '+v).join('\\n'));}
-function description(){let t=clean($('vid').value),c=clean($('channel').value)||' the channel';if(!t)return alert('Enter your video topic first.');show('descOut',`${t}\\n\\nIn this video, I’m sharing ${t.toLowerCase()}. Watch till the end and tell me your favourite part in the comments!\\n\\n👍 Like • 💬 Comment • 🔔 Subscribe${c}\\n\\n#${t.split(/\\s+/).filter(Boolean).slice(0,3).join(' #').replace(/[^\\w#]/g,'')}`);}
-function hashtags(){let t=clean($('hashTopic').value);if(!t)return alert('Enter a topic first.');let words=t.toLowerCase().split(/\\s+/).filter(Boolean).map(w=>w.replace(/[^a-z0-9]/g,''));let base=words.join('');let tags=[base,'youtube','shorts','creator','gaming','gameplay','contentcreator','newvideo',...words];show('hashOut',[...new Set(tags.filter(Boolean))].slice(0,12).map(x=>'#'+x).join(' '));}
-function bio(){let t=clean($('bioType').value),n=clean($('bioName').value)||'Creator';if(!t)return alert('Enter your creator type first.');show('bioOut',[`${n} ✨\\n${t} | Creating & learning\\nNew posts coming soon 🚀`,`🎬 ${t} creator\\nSharing my journey one post at a time\\n👇 Follow along`,`Welcome to my corner of the internet 🌍\\n${t} • Creativity • Good vibes`].join('\\n\\n'));}
-function names(){let w=clean($('word').value)||'Nova',v=$('vibe').value,n=+$('count').value;let pre={Dark:['Void','Night','Phantom','Rogue','Shadow'],Neon:['Neon','Cyber','Pixel','Hyper','Glitch'],Legend:['Apex','Mythic','Titan','Prime','Royal'],Funny:['Waffle','Potato','Bouncy','Oops','Noodle']}[v],post=['X','YT','OP','Storm','Vibe','Craft','Rider','Nova','Pulse','Zone'];let out=[];for(let i=0;i<n;i++){let p=pre[i%pre.length],q=post[(i*3+2)%post.length];out.push(i%2===0?p+w+q:w+p+q)}show('nameOut',[...new Set(out)].join('\\n'));}
+'Hindi gaming':[`${t} 😱 | Hindi Gameplay`,`Aaj ${t} Mein Kya Hua?`,`Ye ${t} Expected Nahi Tha!`]
+};
+show('titleOut',sets[$('tone').value].map((x,i)=>(i+1)+'. '+x).join('\n'));
+}
+
+function description(){
+let t=need('vid','Enter a video topic first.');if(!t)return;
+let c=clean($('channel').value)||'your channel';
+show('descOut',`${t}\n\nIn this video, I am sharing ${t.toLowerCase()}. Watch till the end and tell me your favourite part in the comments!\n\n👍 Like • 💬 Comment • 🔔 Subscribe to ${c}\n\n#Gaming #YouTube #NewVideo`);
+}
+
+function hashtags(){
+let t=need('hashTopic','Enter a topic first.');if(!t)return;
+let words=t.toLowerCase().split(/\s+/).map(x=>x.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+let tags=[words.join(''),'youtube','shorts','creator','gaming','gameplay','contentcreator','newvideo',...words];
+show('hashOut',[...new Set(tags.filter(Boolean))].slice(0,12).map(x=>'#'+x).join(' '));
+}
+
+function bio(){
+let t=need('bioType','Enter your creator type first.');if(!t)return;
+let n=clean($('bioName').value)||'Creator';
+show('bioOut',`${n} ✨\n${t} | Creating & learning\nNew posts coming soon 🚀\n\n🎬 ${t} creator\nSharing my journey one post at a time\n\nWelcome to my corner of the internet 🌍`);
+}
 
 function hooks(){
- let t=clean($('hookTopic').value); if(!t)return alert('Enter a video topic first.');
- let x=$('hookStyle').value;
- let a={
- 'Curiosity':[`“There’s one thing about ${t} that most people miss…”`,`“I tested ${t} so you can see what really happens.”`,`“Wait until you see the last part of ${t}.”`],
- 'Surprise':[`“I did not expect this to happen with ${t}!”`,`“This completely changed how I look at ${t}.”`,`“The result of ${t} surprised me…”`],
- 'Challenge':[`“Can I pull off ${t} on my first try?”`,`“I gave myself one challenge: ${t}.”`,`“If I fail at ${t}, I have to try again!”`],
- 'Hindi gaming':[`“Bhai, ${t} mein aaj kuch alag hone wala hai!”`,`“Aaj ${t} ka sabse crazy moment dekhna!”`,`“Kya main ${t} kar paunga? End tak dekho!”`]
- }[x]; show('hookOut',a.map((v,i)=>(i+1)+'. '+v).join('\n'));
-}
-function shortScript(){
- let t=clean($('shortTopic').value); if(!t)return alert('Enter a Shorts topic first.');
- let n=+$('shortLength').value, a;
- if(n===15)a=[`0–3s | HOOK: Start with a surprising line about ${t}.`,`3–11s | VALUE: Show the main tip, action or moment.`,`11–15s | END: Give the payoff and ask one simple question.`];
- else if(n===30)a=[`0–3s | HOOK: “Here’s something useful about ${t}…”`,`3–10s | SETUP: Explain the situation in one quick sentence.`,`10–23s | MAIN: Show 2–3 steps, tips or key moments.`,`23–27s | PAYOFF: Reveal the result or best moment.`,`27–30s | CTA: Ask viewers to comment their opinion.`];
- else if(n===45)a=[`0–4s | HOOK: Open with the most interesting part of ${t}.`,`4–12s | CONTEXT: Explain what viewers will learn or see.`,`12–32s | MAIN: Show the process in 3 short beats.`,`32–40s | PAYOFF: Share the result and one useful takeaway.`,`40–45s | CTA: Ask a relevant comment question.`];
- else a=[`0–5s | HOOK: Lead with a strong result or question about ${t}.`,`5–15s | SETUP: Explain the challenge or idea quickly.`,`15–42s | MAIN: Cover 3 clear points with visual changes.`,`42–53s | PAYOFF: Show the final result and recap the key point.`,`53–60s | CTA: Invite viewers to comment or follow for the next part.`];
- show('shortOut',`SHORTS PLAN: ${t}\nTarget length: ${n} seconds\n\n${a.join('\n\n')}\n\nTip: Keep cuts moving, use readable captions, and make sure the visuals match what you say.`);
-}
-function thumbnailIdeas(){
- let t=clean($('thumbTopic').value); if(!t)return alert('Enter a video topic first.');
- let mood=$('thumbMood').value, ideas={
- 'Epic':[`Main visual: your character/object large in the foreground; dramatic game scene behind it.`,`Composition: one clear focal point, strong light contrast, and a bold arrow only if it adds meaning.`,`Text ideas: “INSANE!” • “I DID IT!” • “NO WAY!”`],
- 'Mystery':[`Main visual: show a hidden area or mysterious object with part of it concealed.`,`Composition: dark background, one bright highlighted detail, and space for a short headline.`,`Text ideas: “WHAT IS THIS?” • “SECRET FOUND” • “HIDDEN!”`],
- 'Funny':[`Main visual: capture the funniest reaction or unexpected in-game moment.`,`Composition: expressive character on one side and the funny event on the other.`,`Text ideas: “BIG FAIL 😂” • “WHAT HAPPENED?” • “BRUH…”`],
- 'Clean and simple':[`Main visual: one recognizable subject related directly to the video.`,`Composition: uncluttered background, large subject, and high-contrast readable text.`,`Text ideas: use 2–4 words that describe the real video payoff.`]
- }[mood]; show('thumbOut',`VIDEO: ${t}\nSTYLE: ${mood}\n\n${ideas.join('\n\n')}\n\nDesign reminder: keep text short and do not promise something the video does not show.`);
+let t=need('hookTopic','Enter a video topic first.');if(!t)return;
+let sets={
+'Curiosity':[`There's one thing about ${t} that most people miss…`,`I tested ${t} so you can see what happens.`,`Wait until you see the last part of ${t}.`],
+'Surprise':[`I did not expect this to happen with ${t}!`,`This completely changed how I look at ${t}.`,`The result of ${t} surprised me…`],
+'Challenge':[`Can I pull off ${t} on my first try?`,`I gave myself one challenge: ${t}.`,`Can I complete ${t}?`],
+'Hindi gaming':[`Bhai, ${t} mein aaj kuch alag hone wala hai!`,`Aaj ${t} ka crazy moment dekhna!`,`Kya main ${t} kar paunga? End tak dekho!`]
+};
+show('hookOut',sets[$('hookStyle').value].map((x,i)=>(i+1)+'. '+x).join('\n'));
 }
 
-document.querySelectorAll('.result').forEach(el=>{let wrap=document.createElement('div');wrap.className='result-actions';let b=document.createElement('button');b.className='secondary';b.textContent='Copy result';b.onclick=()=>navigator.clipboard?.writeText(el.textContent).then(()=>b.textContent='Copied!').catch(()=>alert('Select and copy the result manually.'));el.after(wrap);wrap.appendChild(b);});
-$('year').textContent=new Date().getFullYear();
-</script>
-</body></html>
+function shortScript(){
+let t=need('shortTopic','Enter a Shorts topic first.');if(!t)return;
+let n=+$('shortLength').value;
+let plans={
+15:[`0–3s HOOK: Surprising line about ${t}.`,'3–11s VALUE: Show the main tip or moment.','11–15s END: Reveal the result and ask a question.'],
+30:[`0–3s HOOK: Here's something useful about ${t}.`,'3–10s SETUP: Explain the situation.','10–23s MAIN: Show 2–3 steps or key moments.','23–27s PAYOFF: Reveal the result.','27–30s CTA: Ask viewers to comment.'],
+45:[`0–4s HOOK: Open with the most interesting part of ${t}.`,'4–12s CONTEXT: Explain what viewers will see.','12–32s MAIN: Show the process in 3 beats.','32–40s PAYOFF: Share the result.','40–45s CTA: Ask a relevant question.'],
+60:[`0–5s HOOK: Lead with a strong question about ${t}.`,'5–15s SETUP: Explain the idea quickly.','15–42s MAIN: Cover 3 clear points.','42–53s PAYOFF: Show the final result.','53–60s CTA: Invite viewers to comment.']
+};
+show('shortOut',`SHORTS PLAN: ${t}\nLength: ${n} seconds\n\n${plans[n].join('\n\n')}`);
+}
+
+function thumbnailIdeas(){
+let t=need('thumbTopic','Enter a video topic first.');if(!t)return;
+let ideas={
+'Epic':['Main visual: Your character large in the foreground.','Composition: Dramatic lighting and strong contrast.','Text: INSANE! • I DID IT! • NO WAY!'],
+'Mystery':['Main visual: Show a hidden area or mysterious object.','Composition: Dark background with one bright detail.','Text: WHAT IS THIS? • SECRET FOUND • HIDDEN!'],
+'Funny':['Main visual: Capture a funny in-game moment.','Composition: Character on one side, funny event on the other.','Text: BIG FAIL 😂 • WHAT HAPPENED? • BRUH…'],
+'Clean and simple':['Main visual: One recognizable subject.','Composition: Simple background and readable text.','Text: Use 2–4 words describing the video.']
+};
+show('thumbOut',`VIDEO: ${t}\nSTYLE: ${$('thumbMood').value}\n\n${ideas[$('thumbMood').value].join('\n\n')}`);
+}
+
+function names(){
+let w=clean($('word').value)||'Nova',v=$('vibe').value,n=+$('count').value;
+let pre={Dark:['Void','Night','Phantom','Rogue','Shadow'],Neon:['Neon','Cyber','Pixel','Hyper','Glitch'],Legend:['Apex','Mythic','Titan','Prime','Royal'],Funny:['Waffle','Potato','Bouncy','Oops','Noodle']}[v];
+let post=['X','YT','OP','Storm','Vibe','Craft','Rider','Nova','Pulse','Zone'];
+let out=[];
+for(let i=0;i<n;i++)out.push(i%2===0?pre[i%pre.length]+w+post[(i*3+2)%post.length]:w+pre[i%pre.length]+post[(i*3+2)%post.length]);
+show('nameOut',[...new Set(out)].join('\n'));
+}
+
+// COPY BUTTONS
+document.querySelectorAll('.result').forEach(el=>{
+let b=document.createElement('button');
+b.className='secondary';b.textContent='Copy result';
+b.onclick=async()=>{
+try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied!';}
+catch(e){alert('Select and copy the result manually.');}
+};
+el.after(b);
+});
+
+// MOTION STUDIO ENGINE
+const canvas=$('motionCanvas');
+const ctx=canvas.getContext('2d');
+let preset='neon',playing=false,frame=null,elapsed=0,last=0,recorder=null;
+let particles=Array.from({length:150},()=>({
+x:Math.random()*960,y:Math.random()*540,
+size:Math.random()*4+1,speed:Math.random()*2+.5
+}));
+
+function drawMotion(time){
+let title=$('motionText').value||'YOUR NAME';
+let sub=$('motionSub').value||'';
+let color=$('motionColor').value;
+let bg=$('motionBg').value;
+let size=+$('motionSize').value;
+let speed=+$('motionSpeed').value;
+let count=+$('motionParticles').value;
+let t=time*speed;
+
+ctx.fillStyle=bg;
+ctx.fillRect(0,0,960,540);
+
+let glow=ctx.createRadialGradient(480,270,20,480,270,450);
+glow.addColorStop(0,color+'40');
+glow.addColorStop(1,bg);
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,960,540);
+
+// Minecraft-style block background
+if(preset==='minecraft'){
+for(let x=0;x<960;x+=60){
+for(let y=0;y<540;y+=60){
+ctx.fillStyle=(Math.floor(x/60+y/60)%2===0)?'#172d28':'#203b31';
+ctx.globalAlpha=.5;
+ctx.fillRect(x,y,58,58);
+}
+}
+ctx.globalAlpha=1;
+}
+
+// Particles
+for(let i=0;i<count;i++){
+let p=particles[i];
+let x=(p.x+t*35*p.speed)%960;
+let y=(p.y+t*18*p.speed)%540;
+ctx.globalAlpha=.3+Math.sin(t+p.x)*.3;
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.arc(x,y,p.size,0,Math.PI*2);
+ctx.fill();
+}
+ctx.globalAlpha=1;
+
+ctx.save();
+ctx.translate(480,260);
+
+if(preset==='orbit'){
+ctx.rotate(t*.5);
+ctx.strokeStyle=color;ctx.lineWidth=5;
+ctx.beginPath();ctx.ellipse(0,0,270,95,0,0,Math.PI*2);ctx.stroke();
+ctx.rotate(-t*.5);
+}
+
+if(preset==='particles'){
+ctx.strokeStyle=color;ctx.globalAlpha=.25;
+for(let i=0;i<8;i++){
+ctx.beginPath();ctx.arc(0,0,80+i*25+t*15,0,Math.PI*2);ctx.stroke();
+}
+ctx.globalAlpha=1;
+}
+
+if(preset==='glitch'){
+ctx.shadowColor=color;ctx.shadowBlur=20;
+ctx.textAlign='center';ctx.font=`900 ${size}px Arial`;
+ctx.fillStyle='#fff';ctx.fillText(title,Math.sin(t*9)*5,15);
+ctx.fillStyle=color;ctx.fillText(title,Math.sin(t*9)*-5,10);
+}else{
+let zoom=1+Math.sin(t*2)*.04;
+ctx.scale(zoom,zoom);
+ctx.shadowColor=color;
+ctx.shadowBlur=preset==='neon'?35:18;
+ctx.fillStyle='#fff';
+ctx.textAlign='center';
+ctx.font=`900 ${size}px Arial`;
+ctx.fillText(title,0,15);
+}
+ctx.restore();
+
+ctx.shadowBlur=0;
+ctx.textAlign='center';
+ctx.fillStyle=color;
+ctx.font='bold 25px Arial';
+ctx.fillText(sub,480,330);
+ctx.strokeStyle=color;ctx.lineWidth=2;
+ctx.beginPath();ctx.moveTo(230,365);ctx.lineTo(730,365);ctx.stroke();
+}
+
+function setPreset(name){preset=name;resetMotion();}
+
+function animate(timestamp){
+if(!playing)return;
+if(!last)last=timestamp;
+let delta=(timestamp-last)/1000;
+last=timestamp;
+elapsed+=delta;
+if(elapsed>=10)elapsed=0;
+$('motionTime').value=elapsed;
+drawMotion(elapsed);
+frame=requestAnimationFrame(animate);
+}
+
+function toggleMotion(){
+playing=!playing;
+$('playBtn').textContent=playing?'Ⅱ Pause':'▶ Play';
+if(playing){last=0;frame=requestAnimationFrame(animate);}
+else{cancelAnimationFrame(frame);}
+}
+
+function resetMotion(){
+playing=false;
+cancelAnimationFrame(frame);
+elapsed=0;last=0;
+$('playBtn').textContent='▶ Play';
+$('motionTime').value=0;
+drawMotion(0);
+}
+
+$('motionTime').addEventListener('input',e=>{
+elapsed=+e.target.value;drawMotion(elapsed);
+});
+
+['motionText','motionSub','motionColor','motionBg','motionSize','motionParticles','motionSpeed'].forEach(id=>{
+$(id).addEventListener('input',()=>drawMotion(elapsed));
+});
+
+function saveFrame(){
+drawMotion(elapsed);
+let link=document.createElement('a');
+link.download='creatorspark-motion.png';
+link.href=canvas.toDataURL('image/png');
+link.click();
+}
+
+function exportMotion(){
+if(!canvas.captureStream||!window.MediaRecorder){
+alert(
